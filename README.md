@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="Cricket Oracle AI — Match Analytics &amp; Win Probability Studio" width="100%" />
+</p>
+
 # Cricket Oracle AI — Match Analytics & Win Probability Studio
 
 **Type:** Full-Stack Web App (Demo Telemetry) · Next.js 16 / React 19 / Recharts / TypeScript
