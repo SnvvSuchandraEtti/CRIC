@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-stadium: #07110d;
+  --bg-card: #0d1d17;
+  --bg-elevated: #122820;
+  --border-pitch: #1e3f32;
+  --ink-primary: #eef6f2;
+  --ink-muted: #93b0a3;
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --accent-coral: #f97316;
+  --danger: #ef4444;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-stadium);
+  color: var(--ink-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.pitch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-pitch);
+  border-radius: 14px;
+}
+
+.pitch-surface {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-pitch);
+  border-radius: 10px;
+}
+
+.pitch-grid-bg {
+  background-image:
+    radial-gradient(circle at 82% -10%, rgba(16, 185, 129, 0.13), transparent 44%),
+    radial-gradient(circle at 10% 0%, rgba(245, 158, 11, 0.08), transparent 36%),
+    linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
